@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Enrollment Form</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* General Page Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* Form Container */
+        .form-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 650px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-top: 6px solid #007bff;
+            transition: all 0.5s ease;
+        }
+
+        /* Header Styling */
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 26px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 12px;
+            vertical-align: top;
+        }
+
+        /* Label Styling */
+        label {
+            font-weight: 600;
+            color: #555;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        /* Input, Select, Textarea Styling */
+        input[type="text"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background-color: #fafafa;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        select:focus {
+            border-color: #007bff;
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+        /* Radio and Checkbox Styling */
+        .radio-group, .checkbox-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .checkbox-group label {
+            font-weight: normal;
+            display: inline;
+            margin: 0;
+        }
+
+        .checkbox-group input {
+            margin-right: 5px;
+        }
+
+        /* Button Styling */
+        .button-group {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        input[type="submit"], input[type="reset"], .btn-print {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        input[type="submit"] {
+            background-color: #28a745;
+            color: white;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(40, 167, 69, 0.2);
+        }
+
+        input[type="reset"] {
+            background-color: #dc3545;
+            color: white;
+            margin-left: 10px;
+        }
+
+        input[type="reset"]:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
+
+        /* Thank You Page Styles */
+        .thank-you-page {
+            display: none; /* Hidden by default */
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .check-icon {
+            font-size: 60px;
+            color: #28a745;
+            margin-bottom: 20px;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .thank-you-page h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .thank-you-page p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .btn-print {
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-print:hover {
+            background-color: #0056b3;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .form-container {
+                padding: 20px;
+            }
+            table, thead, tbody, th, td, tr { 
+                display: block; 
+            }
+            thead tr { 
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+            tr { 
+                margin-bottom: 15px; 
+                border: 1px solid #eee; 
+                padding: 10px;
+                border-radius: 8px;
+            }
+            td { 
+                border: none;
+                position: relative;
+                padding-left: 50%; 
+                text-align: left;
+                padding: 5px 0;
+            }
+            td:before { 
+                position: absolute;
+                top: 5px;
+                left: 6px;
+                width: 45%; 
+                padding-right: 10px; 
+                white-space: nowrap;
+                font-weight: 600;
+                color: #333;
+                content: attr(data-label); /* Note: Requires JS or manual addition to work perfectly */
+            }
+            /* Fallback for mobile without data-label */
+            td::before {
+                content: attr(title);
+                display: block;
+                font-weight: bold;
+                margin-bottom: 5px;
+                color: #007bff;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        
+        <!-- ENROLLMENT FORM SECTION -->
+        <div id="enrollment-form">
+            <h1><i class="fas fa-graduation-cap"></i> College Enrollment</h1>
+            
+            <form id="collegeForm" action="" method="get">
+                <table>
+                    <!-- Name Fields -->
+                    <tr>
+                        <td title="First Name"><label for="fname">First Name:</label></td>
+                        <td><input type="text" name="fname" id="fname" placeholder="firstname" required></td>
+                        
+                        <td title="Middle Name"><label for="mname">Middle Name:</label></td>
+                        <td><input type="text" name="mname" id="mname" placeholder="Middle Name" required></td>
+                    </tr>
+                    <tr>
+                        <td title="Last Name"><label for="lname">Last Name:</label></td>
+                        <td colspan="3"><input type="text" name="lname" id="lname" placeholder="lastname" required></td>
+                    </tr>
+
+                    <!-- Personal Details -->
+                    <tr>
+                        <td title="Birthday"><label for="bday">Birthday:</label></td>
+                        <td><input type="date" name="bday" id="bday" required></td>
+                        
+                        <td title="Birthplace"><label for="bplace">Birthplace:</label></td>
+                        <td><input type="text" name="bplace" id="bplace" required></td>
+                    </tr>
+                    <tr>
+                        <td title="Age"><label for="age">Age:</label></td>
+                        <td><input type="text" name="age" id="age" required></td>
+                        
+                        <td title="Nationality"><label for="nationality">Nationality:</label></td>
+                        <td><input type="text" name="nationality" id="nationality" required></td>
+                    </tr>
+
+                    <!-- Academic Details -->
+                    <tr>
+                        <td title="Year Level"><label for="year">Year Level:</label></td>
+                        <td>
+                            <select name="year" id="year" required>
+                                <option value="">Select Year</option>
+                                <option value="1st">1st Year</option>
+                                <option value="2nd">2nd Year</option>
+                                <option value="3rd">3rd Year</option>
+                                <option value="4th">4th Year</option>
+                            </select>
+                        </td>
+
+                        <td title="Course"><label for="course">Course:</label></td>
+                        <td>
+                            <select name="course" id="course" required>
+                                <option value="">Select Course</option>
+                                <option value="ACT">ACT (Associate in Computer Technology)</option>
+                                <option value="BSOA">BSOA (Business Office Administration)</option>
+                                <option value="ENTREP">Entrepreneurship</option>
+                                <option value="HM">Hospitality Management</option>
+                                <option value="CT">Computer Technology</option>
+                            </select>
+                        </td>
+                    </tr>
+
+                    <!-- Gender & Status -->
+                    <tr>
+                        <td title="Sex"><label for="sex">Sex:</label></td>
+                        <td>
+                            <div class="radio-group">
+                                <input type="radio" name="sex" id="male" value="male" required> <label for="male" style="display:inline; font-weight:normal;">Male</label>
+                                <input type="radio" name="sex" id="female" value="female" required> <label for="female" style="display:inline; font-weight:normal;">Female</label>
+                            </div>
+                        </td>
+
+                        <td title="Civil Status"><label for="status">Civil Status:</label></td>
+                        <td>
+                            <select name="status" id="status" required>
+                                <option value="single">Single</option>
+                                <option value="married">Married</option>
+                                <option value="private">Preferred not to say</option>
+                            </select>
+                        </td>
+                    </tr>
+
+                    <!-- Address -->
+                    <tr>
+                        <td title="Region"><label for="region">Region:</label></td>
+                        <td><input type="text" name="region" id="region" required></td>
+                        
+                        <td title="Province"><label for="province">Province:</label></td>
+                        <td><input type="text" name="province" id="province" required></td>
+                    </tr>
+                    <tr>
+                        <td title="City"><label for="city">City:</label></td>
+                        <td><input type="text" name="city" id="city" required></td>
+                        
+                        <td title="Barangay"><label for="barangay">Barangay:</label></td>
+                        <td><input type="text" name="barangay" id="barangay" required></td>
+                    </tr>
+                    <tr>
+                        <td title="House No."><label for="address">House No. / Street:</label></td>
+                        <td colspan="3"><input type="text" name="address" id="address" required></td>
+                    </tr>
+
+                    <!-- Contact & Credentials -->
+                    <tr>
+                        <td title="Contact"><label for="contact">Contact No.:</label></td>
+                        <td colspan="3"><input type="text" name="contact" id="contact" placeholder="09xxxxxxxxx" required></td>
+                    </tr>
+                    <tr>
+                        <td valign="top" title="Credentials"><label for="credentials">Credential Submitted:</label></td>
+                        <td colspan="3">
+                            <div class="checkbox-group">
+                                <div><input type="checkbox" id="c1"><label for="c1">Form 138</label></div>
+                                <div><input type="checkbox" id="c2"><label for="c2">Form 137</label></div>
+                                <div><input type="checkbox" id="c3"><label for="c3">Birth Certificate</label></div>
+                                <div><input type="checkbox" id="c4"><label for="c4">Good Moral Certificate</label></div>
+                                <div><input type="checkbox" id="c5"><label for="c5">Certificate of Transfer</label></div>
+                                <div><input type="checkbox" id="c6"><label for="c6">Transcript of Record</label></div>
+                                <div><input type="checkbox" id="c7"><label for="c7">Summer Permit</label></div>
+                                <div><input type="checkbox" id="c8"><label for="c8">Picture</label></div>
+                                <div><input type="checkbox" id="c9"><label for="c9">PSA / NSO</label></div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Buttons -->
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding-top: 20px;">
+                            <div class="button-group">
+                                <input type="submit" value="Submit Enrollment">
+                                <input type="reset" value="Clear">
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+
+        <!-- THANK YOU PAGE SECTION -->
+        <div id="thank-you-page" class="thank-you-page">
+            <div class="check-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h1>Enrollment Successful!</h1>
+            <p>Thank you, <span id="student-name" style="font-weight:bold; color:#007bff;"></span>!</p>
+            <p>Your enrollment application has been successfully submitted. <br>Please wait for further instructions via your email or contact number.</p>
+            
+            <div class="button-group">
+                <button onclick="location.reload()" class="btn-print" style="background-color: #6c757d; margin-left: 10px;">Submit Another</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById('collegeForm').addEventListener('submit', function(event) {
+            // Prevent the form from actually submitting to a server (since we don't have a backend)
+            event.preventDefault();
+
+            // Get the student's first name to personalize the thank you message
+            const firstName = document.getElementById('fname').value;
+            const lastName = document.getElementById('lname').value;
+
+            // Hide the form
+            document.getElementById('enrollment-form').style.display = 'none';
+
+            // Update and show the thank you page
+            document.getElementById('student-name').textContent = firstName + " " + lastName;
+            document.getElementById('thank-you-page').style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
+
+
